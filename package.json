@@ -1,0 +1,70 @@
+{
+  "name": "ufuk-os",
+  "productName": "Ufuk OS",
+  "version": "1.0.0",
+  "description": "Ufuk OS - Windows için masaüstü ortamı",
+  "main": "main.js",
+  "author": "dogankku",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.dogankku.ufukos",
+    "productName": "Ufuk OS",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Ufuk OS",
+      "artifactName": "Ufuk-OS-Kurulum-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Ufuk-OS-Tasinabilir-${version}.exe"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.utilities",
+      "identity": "-",
+      "artifactName": "Ufuk-OS-${version}-mac-${arch}.${ext}"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dogankku/myoswin.git"
+  }
+}
