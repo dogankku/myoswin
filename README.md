@@ -13,7 +13,7 @@ Tarayıcıda çalışan Ufuk OS masaüstünün Windows programı. İçindeki tar
 GitHub bunları kendisi üretir:
 
 1. Repoda **Actions** → **Ufuk OS derle** → **Run workflow**. Bitince dosyalar çalışmanın altındaki "Artifacts" bölümünde olur.
-2. Herkese açık bir indirme sayfası için bir sürüm etiketi gönder: `git tag v1.0.0 && git push --tags`. Dosyalar **Releases** sayfasına eklenir.
+2. Herkese açık indirme sayfası için: **Releases** → **Draft a new release** → etiket olarak `v1.0.0` yaz → **Publish release**. Dosyalar birkaç dakika içinde o sürüm sayfasına eklenir.
 
 Çıkan dosyalar:
 - Windows: `Ufuk-OS-Kurulum-1.0.0.exe` (kurulum) ve `Ufuk-OS-Tasinabilir-1.0.0.exe` (kurulumsuz)
