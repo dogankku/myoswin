@@ -1,8 +1,8 @@
 {
   "name": "myoswin",
   "productName": "myoswin",
-  "version": "1.0.0",
-  "description": "myoswin - Windows ve Mac için masaüstü ortamı",
+  "version": "2.0.0",
+  "description": "myoswin - iz bırakmayan, taşınabilir tarayıcı (Windows ve Mac)",
   "main": "main.js",
   "author": "dogankku",
   "license": "MIT",
@@ -30,12 +30,6 @@
       "icon": "build/icon.png",
       "target": [
         {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
           "target": "portable",
           "arch": [
             "x64"
@@ -43,14 +37,8 @@
         }
       ]
     },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "shortcutName": "myoswin",
-      "artifactName": "myoswin-Kurulum-${version}.exe"
-    },
     "portable": {
-      "artifactName": "myoswin-Tasinabilir-${version}.exe"
+      "artifactName": "myoswin-${version}-Windows.exe"
     },
     "mac": {
       "target": [

@@ -1,36 +1,43 @@
 # myoswin
 
-Tarayıcıda çalışan myoswin masaüstünün Windows ve Mac programı. İçindeki tarayıcı gerçek bir Chromium motoruyla çalışır: YouTube, Milliyet ve diğer siteler pencerede tam olarak açılır. VPN uygulaması, myoswin tarayıcısının trafiğini senin girdiğin SOCKS5/HTTP sunucusundan geçirir.
+İz bırakmayan, taşınabilir tarayıcı. USB belleğe koy, herhangi bir Windows ya da Mac bilgisayarda çalıştır: internete gir, YouTube izle, e-postana bak. Kapatınca o bilgisayarda gezdiğin sitelerden, çerezlerden, şifrelerden ve oturumlardan hiçbir şey kalmaz.
 
-## Çalıştırmak (geliştirme)
+## Özellikler
 
-1. [Node.js](https://nodejs.org) kur (22 veya üstü).
-2. Bu klasörde: `npm install`
-3. Başlat: `npm start`
+- **Kayıt yok:** Geçmiş, çerez, önbellek ve oturumlar yalnızca hafızada tutulur, kapanınca silinir. Geçici profil USB'de (USB yoksa geçici klasörde) açılır ve kapanışta silinir.
+- **Panik tuşu:** `Ctrl+Shift+X` (Mac'te `Cmd+Shift+X`) ya da "Sil ve kapat" düğmesi: her şeyi anında siler ve kapatır.
+- **Takipçi engelleyici:** Yaygın reklam ve izleme alan adlarını durdurur.
+- **VPN:** SOCKS5 / HTTP sunucusu üzerinden; WebRTC IP sızıntısı kapalı.
+- **İndirmeler:** Yalnızca USB'deki `İndirilenler` klasörüne. USB'den çalışmıyorsa indirme kapalıdır.
+- **Pano:** Kapanınca kopyalanan metin temizlenir (ayarlardan kapatılabilir).
+- **Ayarlar:** USB'den çalışıyorsa USB'deki `myoswin-ayarlar.json` dosyasına; değilse hiçbir yere kaydedilmez.
 
-## Kurulum dosyaları (Windows + Mac)
+## Sınırlar
 
-GitHub bunları kendisi üretir:
+- Programın çalıştırıldığı bilgisi işletim sisteminin kendi kayıtlarında (ör. Windows Prefetch) kalabilir.
+- Ekranı kaydeden izleme yazılımlarını hiçbir uygulama engelleyemez.
+- VPN kapalıyken internet sağlayıcısı ve ağ yöneticisi bağlanılan siteleri görebilir.
 
-1. Repoda **Actions** → **myoswin derle** → **Run workflow**. Bitince dosyalar çalışmanın altındaki "Artifacts" bölümünde olur.
-2. Herkese açık indirme sayfası için: **Releases** → **Draft a new release** → etiket olarak `v1.0.0` yaz → **Publish release**. Dosyalar birkaç dakika içinde o sürüm sayfasına eklenir.
+## İndirme
+
+GitHub otomatik üretir:
+
+1. **Actions** → **myoswin derle** → **Run workflow**. Bitince dosyalar çalışmanın altındaki "Artifacts" bölümünde olur.
+2. Ya da **Releases** → **Draft a new release** → etiket `v2.0.0` → **Publish release**. Dosyalar birkaç dakikada sürüm sayfasına eklenir.
 
 Çıkan dosyalar:
-- Windows: `myoswin-Kurulum-1.0.0.exe` (kurulum) ve `myoswin-Tasinabilir-1.0.0.exe` (kurulumsuz)
-- Mac: `myoswin-1.0.0-mac-x64.dmg` (Intel) ve `myoswin-1.0.0-mac-arm64.dmg` (Apple Silicon)
+- Windows: `myoswin-2.0.0-Windows.exe` (kurulumsuz, USB'den çalışır)
+- Mac: `myoswin-2.0.0-mac-x64.dmg` (Intel), `myoswin-2.0.0-mac-arm64.dmg` (Apple Silicon)
 
-Mac'te ilk açılışta uyarı çıkarsa: Sistem Ayarları → Gizlilik ve Güvenlik → "Yine de Aç".
+Mac'te USB'ye kopyalamak için `.dmg`'yi aç ve `myoswin.app`'i USB'ye sürükle. İlk açılışta uyarı çıkarsa: Sistem Ayarları → Gizlilik ve Güvenlik → "Yine de Aç".
 
-Kendi bilgisayarında üretmek için: Windows'ta `npm run dist`, Mac'te `npx electron-builder --mac`.
+## Geliştirme
 
-## Dosyalar
+```
+npm install
+npm start
+```
 
-- `app/index.html` — myoswin arayüzünün tamamı (web sürümüyle aynı dosya)
-- `main.js` — pencere, tarayıcı sekmeleri, VPN/proxy ayarları
-- `preload.js` — arayüz ile Windows tarafı arasındaki köprü
-
-## Kısayollar
-
-- F11: tam ekran
-- Ctrl+T: yeni sekme, Ctrl+L: adres çubuğu
-- Başlat menüsündeki güç düğmesi programı kapatır
+- `app/index.html` — arayüz
+- `main.js` — iz bırakmayan oturum, takipçi engelleme, VPN, kapanışta silme
+- `preload.js` — arayüz ile masaüstü tarafı arasındaki köprü
