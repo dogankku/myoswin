@@ -1,4 +1,4 @@
-// Ufuk OS arayüzünün Windows tarafıyla konuştuğu köprü
+// myoswin arayüzünün Windows tarafıyla konuştuğu köprü
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('ufuk', {

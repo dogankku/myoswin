@@ -1,4 +1,4 @@
-name: Ufuk OS derle
+name: myoswin derle
 on:
   push:
     tags: ['v*']
@@ -28,7 +28,7 @@ jobs:
         run: npx electron-builder --mac --x64 --arm64 --publish never
       - uses: actions/upload-artifact@v4
         with:
-          name: Ufuk-OS-${{ runner.os }}
+          name: myoswin-${{ runner.os }}
           path: |
             dist/*.exe
             dist/*.dmg

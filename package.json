@@ -1,8 +1,8 @@
 {
-  "name": "ufuk-os",
-  "productName": "Ufuk OS",
+  "name": "myoswin",
+  "productName": "myoswin",
   "version": "1.0.0",
-  "description": "Ufuk OS - Windows için masaüstü ortamı",
+  "description": "myoswin - Windows ve Mac için masaüstü ortamı",
   "main": "main.js",
   "author": "dogankku",
   "license": "MIT",
@@ -15,8 +15,8 @@
     "electron-builder": "26.18.0"
   },
   "build": {
-    "appId": "com.dogankku.ufukos",
-    "productName": "Ufuk OS",
+    "appId": "com.dogankku.myoswin",
+    "productName": "myoswin",
     "files": [
       "main.js",
       "preload.js",
@@ -46,11 +46,11 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Ufuk OS",
-      "artifactName": "Ufuk-OS-Kurulum-${version}.exe"
+      "shortcutName": "myoswin",
+      "artifactName": "myoswin-Kurulum-${version}.exe"
     },
     "portable": {
-      "artifactName": "Ufuk-OS-Tasinabilir-${version}.exe"
+      "artifactName": "myoswin-Tasinabilir-${version}.exe"
     },
     "mac": {
       "target": [
@@ -60,7 +60,7 @@
       "icon": "build/icon.png",
       "category": "public.app-category.utilities",
       "identity": "-",
-      "artifactName": "Ufuk-OS-${version}-mac-${arch}.${ext}"
+      "artifactName": "myoswin-${version}-mac-${arch}.${ext}"
     }
   },
   "repository": {

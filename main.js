@@ -1,8 +1,8 @@
-// Ufuk OS — Windows masaüstü sürümü (Electron ana süreci)
+// myoswin — Windows masaüstü sürümü (Electron ana süreci)
 const { app, BrowserWindow, session, ipcMain, shell, net, Menu } = require('electron');
 const path = require('path');
 
-const PART = 'persist:ufuk-web'; // Ufuk tarayıcısının oturumu (çerezler, VPN ayarı)
+const PART = 'persist:ufuk-web'; // myoswin tarayıcısının oturumu (çerezler, VPN ayarı)
 let win = null;
 let auth = null; // proxy kullanıcı adı/şifresi
 
@@ -15,7 +15,7 @@ app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(
 function createWindow() {
   win = new BrowserWindow({
     width: 1366, height: 820, minWidth: 900, minHeight: 600,
-    title: 'Ufuk OS', backgroundColor: '#14163a', show: false, autoHideMenuBar: true,
+    title: 'myoswin', backgroundColor: '#14163a', show: false, autoHideMenuBar: true,
     icon: path.join(__dirname, 'build', 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -25,7 +25,7 @@ function createWindow() {
   win.once('ready-to-show', () => { win.maximize(); win.show(); });
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
 
-  // Ufuk OS içindeki "yeni sekmede aç" bağlantıları Windows'un varsayılan tarayıcısında açılır
+  // myoswin içindeki "yeni sekmede aç" bağlantıları Windows'un varsayılan tarayıcısında açılır
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:/i.test(url)) shell.openExternal(url);
     return { action: 'deny' };
@@ -44,7 +44,7 @@ function createWindow() {
   win.on('closed', () => { win = null; });
 }
 
-// Sitelerin açtığı yeni pencereler Ufuk tarayıcısında yeni sekme olur
+// Sitelerin açtığı yeni pencereler myoswin tarayıcısında yeni sekme olur
 app.on('web-contents-created', (e, wc) => {
   if (wc.getType() !== 'webview') return;
   wc.setWindowOpenHandler(({ url }) => {
@@ -102,7 +102,7 @@ ipcMain.on('app:quit', () => app.quit());
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
   const s = web();
-  // Siteler Ufuk'u normal Chrome gibi görsün
+  // Siteler myoswin'i normal Chrome gibi görsün
   s.setUserAgent(s.getUserAgent().replace(/\s(Electron|ufuk-os)\/\S+/g, ''));
   s.setPermissionRequestHandler((wc, perm, cb) => cb(perm === 'fullscreen' || perm === 'clipboard-sanitized-write'));
   createWindow();

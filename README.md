@@ -1,6 +1,6 @@
-# Ufuk OS — Windows sürümü
+# myoswin — Windows sürümü
 
-Tarayıcıda çalışan Ufuk OS masaüstünün Windows programı. İçindeki tarayıcı gerçek bir Chromium motoruyla çalışır: YouTube, Milliyet ve diğer siteler pencerede tam olarak açılır. VPN uygulaması, Ufuk tarayıcısının trafiğini senin girdiğin SOCKS5/HTTP sunucusundan geçirir.
+Tarayıcıda çalışan myoswin masaüstünün Windows programı. İçindeki tarayıcı gerçek bir Chromium motoruyla çalışır: YouTube, Milliyet ve diğer siteler pencerede tam olarak açılır. VPN uygulaması, myoswin tarayıcısının trafiğini senin girdiğin SOCKS5/HTTP sunucusundan geçirir.
 
 ## Çalıştırmak (geliştirme)
 
@@ -12,12 +12,12 @@ Tarayıcıda çalışan Ufuk OS masaüstünün Windows programı. İçindeki tar
 
 GitHub bunları kendisi üretir:
 
-1. Repoda **Actions** → **Ufuk OS derle** → **Run workflow**. Bitince dosyalar çalışmanın altındaki "Artifacts" bölümünde olur.
+1. Repoda **Actions** → **myoswin derle** → **Run workflow**. Bitince dosyalar çalışmanın altındaki "Artifacts" bölümünde olur.
 2. Herkese açık indirme sayfası için: **Releases** → **Draft a new release** → etiket olarak `v1.0.0` yaz → **Publish release**. Dosyalar birkaç dakika içinde o sürüm sayfasına eklenir.
 
 Çıkan dosyalar:
-- Windows: `Ufuk-OS-Kurulum-1.0.0.exe` (kurulum) ve `Ufuk-OS-Tasinabilir-1.0.0.exe` (kurulumsuz)
-- Mac: `Ufuk-OS-1.0.0-mac-x64.dmg` (Intel) ve `Ufuk-OS-1.0.0-mac-arm64.dmg` (Apple Silicon)
+- Windows: `myoswin-Kurulum-1.0.0.exe` (kurulum) ve `myoswin-Tasinabilir-1.0.0.exe` (kurulumsuz)
+- Mac: `myoswin-1.0.0-mac-x64.dmg` (Intel) ve `myoswin-1.0.0-mac-arm64.dmg` (Apple Silicon)
 
 Mac'te ilk açılışta uyarı çıkarsa: Sistem Ayarları → Gizlilik ve Güvenlik → "Yine de Aç".
 
@@ -25,7 +25,7 @@ Kendi bilgisayarında üretmek için: Windows'ta `npm run dist`, Mac'te `npx ele
 
 ## Dosyalar
 
-- `app/index.html` — Ufuk OS arayüzünün tamamı (web sürümüyle aynı dosya)
+- `app/index.html` — myoswin arayüzünün tamamı (web sürümüyle aynı dosya)
 - `main.js` — pencere, tarayıcı sekmeleri, VPN/proxy ayarları
 - `preload.js` — arayüz ile Windows tarafı arasındaki köprü
 
