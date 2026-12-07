@@ -5,147 +5,180 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>myoswin</title>
 <style>
-/* VOICE everyday tool: quiet, quick, trustworthy
-   IDEA a hotel key card for the internet: works for the stay, then forgets everything
-   PICTURE the live start page: one large search field, shortcut tiles, a strip of what is not being kept
-   COLOUR graphite ground, off-white ink, coral for action, red for wipe, teal for VPN on
-   TYPE system UI stack, so it starts instantly and offline
-   LAYOUT tab bar with controls, address row, full-bleed page; VPN and settings slide in from the right */
-:root{color-scheme:dark;--bg:#121418;--bar:#1a1d23;--bar2:#262a33;--card:#1b1e24;--line:rgba(255,255,255,.09);--ink:#eceef2;--dim:#9aa1ad;--acc:#ff6b57;--red:#e5484d;--vpn:#2dd4bf}
+/* VOICE everyday: calm, friendly, quick, like picking up a tablet
+   IDEA a tablet home screen that forgets: icons, dock, apps full screen, then wiped
+   PICTURE the home screen itself: big clock, search pill, grid of glossy squircle icons, glass dock
+   COLOUR night indigo wallpaper with a coral glow and a teal glow, white ink, coral action, red wipe, teal VPN
+   TYPE system UI stack, instant and offline
+   LAYOUT status bar on top; home: clock, search, icon grid, dock; apps fill the screen with a slim bar and a home pill */
+:root{color-scheme:dark;--bg:#14132a;--glass:rgba(22,22,40,.62);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.12);--ink:#f3f3f8;--dim:#a8a9c0;--acc:#ff6b57;--red:#e5484d;--vpn:#2dd4bf;--card:#1d1c33}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+body{color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;background:radial-gradient(70% 60% at 0% 100%,rgba(255,107,87,.42),transparent 70%),radial-gradient(60% 55% at 100% 0%,rgba(45,212,191,.28),transparent 70%),radial-gradient(90% 80% at 60% 60%,#2a2350,transparent 80%),var(--bg)}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-#top{display:flex;align-items:center;gap:6px;height:48px;padding:0 8px;background:var(--bar)}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.01em;padding:0 8px 0 4px;flex:none}
-.logo i{width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(255,107,87,.2)}
-#tabs{flex:0 1 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;align-items:center}
-.tab{display:flex;align-items:center;gap:6px;height:34px;max-width:220px;flex:none;padding:0 4px 0 12px;border:0;border-radius:8px;background:none;color:var(--dim)}
-.tab:hover{background:var(--bar2)}.tab.on{background:var(--bar2);color:var(--ink)}
-.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
-.tab b{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-weight:400;color:var(--dim)}.tab b:hover{background:rgba(255,255,255,.12);color:var(--ink)}
-.ld{width:10px;height:10px;border-radius:50%;border:2px solid var(--acc);border-right-color:transparent;animation:sp .7s linear infinite;flex:none}
-@keyframes sp{to{transform:rotate(360deg)}}
-.ib{width:36px;height:36px;border:0;border-radius:8px;background:none;display:grid;place-items:center;flex:none;color:var(--ink)}
-#nt{margin-right:auto}
-.ib:hover{background:var(--bar2)}.ib:disabled{opacity:.3;cursor:default;background:none}
-.pill{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:none;flex:none;white-space:nowrap}
-.pill:hover{background:var(--bar2)}
-#vpnb.on{border-color:var(--vpn);color:#5eead4;background:rgba(45,212,191,.1)}
-#pan{background:var(--red);border-color:transparent;color:#fff;font-weight:600}#pan:hover{background:#f25f64}
-#nav{display:flex;align-items:center;gap:2px;padding:0 8px 8px;background:var(--bar);border-bottom:1px solid var(--line)}
-.adw{flex:1;display:flex;align-items:center;gap:8px;height:38px;margin-left:6px;padding:0 14px;border-radius:19px;background:#0e1013;border:1px solid var(--line)}
-.adw:focus-within{border-color:var(--acc)}
-.adw svg{color:var(--dim)}
-#adr{flex:1;border:0;background:none;outline:none;font-size:15px}
-#lst{color:var(--dim);font-size:13px;white-space:nowrap}
-@media(max-width:860px){.pill span,.logo b{display:none}.pill{padding:0 10px}}
+#sb{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 16px;font-size:13px;font-weight:600;flex:none;position:relative;z-index:4}
+#sb .t{font-variant-numeric:tabular-nums}
+#sb .sp{flex:1}
+.sbi{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;border:0;background:rgba(255,255,255,.08);font-size:13px;font-weight:600;white-space:nowrap}
+.sbi:hover{background:rgba(255,255,255,.16)}.sbi svg.i{width:15px;height:15px}
+#vpnb.on{background:rgba(45,212,191,.2);color:#7af2dc}
+#pan{background:var(--red);color:#fff}#pan:hover{background:#f25f64}
+@media(max-width:600px){.sbi span{display:none}}
 </style>
-<header id="top">
-  <div class="logo"><i></i><b>myoswin</b></div>
-  <div id="tabs" role="tablist" aria-label="Sekmeler"></div>
-  <button class="ib" id="nt" aria-label="Yeni sekme" title="Yeni sekme (Ctrl+T)"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button class="pill" id="trk" title="Bu oturumda engellenen takipçiler"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><span id="trkn">0 takipçi</span></button>
-  <button class="pill" id="vpnb" aria-label="VPN"><svg class="i" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16z M4 12h16 M12 4c-2.6 2.6-2.6 13.4 0 16 M12 4c2.6 2.6 2.6 13.4 0 16"/></svg><span id="vpns">VPN kapalı</span></button>
-  <button class="ib" id="setb" aria-label="Ayarlar" title="Ayarlar"><svg class="i" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z M12 3.5v2.5 M12 18v2.5 M3.5 12H6 M18 12h2.5 M6 6l1.8 1.8 M16.2 16.2L18 18 M6 18l1.8-1.8 M16.2 7.8L18 6"/></svg></button>
-  <button class="pill" id="pan" title="Her şeyi sil ve kapat (Ctrl+Shift+X)"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg><span>Sil ve kapat</span></button>
-</header>
-<form id="nav" autocomplete="off">
-  <button type="button" class="ib" id="bk" aria-label="Geri"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <button type="button" class="ib" id="fw" aria-label="İleri"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button type="button" class="ib" id="rl" aria-label="Yenile"><svg class="i" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></button>
-  <button type="button" class="ib" id="hm" aria-label="Başlangıç"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5 M6.5 9.5V19h11V9.5"/></svg></button>
-  <div class="adw"><svg class="i" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3 M5.5 11h13v9h-13z"/></svg><input id="adr" placeholder="Ara veya adres yaz" aria-label="Adres" spellcheck="false" autocapitalize="off"><span id="lst"></span></div>
-</form>
+<div id="sb">
+  <span class="t" id="sbc">--:--</span>
+  <span class="sp"></span>
+  <button class="sbi" id="trk" title="Bu oturumda engellenen takipçiler"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><span id="trkn">0</span></button>
+  <button class="sbi" id="vpnb" aria-label="VPN"><svg class="i" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16z M4 12h16 M12 4c-2.6 2.6-2.6 13.4 0 16 M12 4c2.6 2.6 2.6 13.4 0 16"/></svg><span id="vpns">VPN kapalı</span></button>
+  <button class="sbi" id="pan" title="Her şeyi sil ve kapat (Ctrl+Shift+X)"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg><span>Sil ve kapat</span></button>
+</div>
 
 <style>
 #view{flex:1;position:relative;min-height:0}
-#view webview{position:absolute;inset:0;width:100%;height:100%;display:flex;background:#fff}
-#view webview.off{visibility:hidden;pointer-events:none}
-#start,#pv{position:absolute;inset:0;overflow:auto;z-index:1;display:flex;flex-direction:column;align-items:center;padding:clamp(32px,10vh,120px) 20px 28px;background:radial-gradient(ellipse 80% 60% at 50% -5%,#2b2026 0,var(--bg) 70%)}
-#start[hidden],#pv[hidden]{display:none}
-#start h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 24px;text-align:center;text-wrap:balance}
-.sq{display:flex;align-items:center;gap:10px;width:min(660px,100%);height:58px;padding:0 8px 0 22px;border-radius:29px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 44px rgba(0,0,0,.4)}
+#home{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:clamp(16px,6vh,64px) 20px 130px;animation:fade .2s ease-out}
+@keyframes fade{from{opacity:0;transform:scale(.985)}}
+.clock{text-align:center;margin-bottom:22px;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.clock b{display:block;font-size:clamp(56px,9vw,88px);font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.clock span{font-size:17px;color:#dcdcea}
+.sq{display:flex;align-items:center;gap:10px;width:min(620px,100%);height:54px;padding:0 8px 0 20px;border-radius:27px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 14px 40px rgba(0,0,0,.3)}
 .sq:focus-within{border-color:var(--acc)}
+.sq svg{color:var(--dim)}
 .sq input{flex:1;border:0;background:none;outline:none;font-size:17px}
 .sq small{color:var(--dim);font-size:13px;white-space:nowrap}
-.sq button{height:42px;padding:0 20px;border-radius:21px;border:0;background:var(--acc);color:#230d08;font-weight:700}
-#tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(660px,100%);margin-top:30px}
-#tiles button{display:flex;flex-direction:column;align-items:center;gap:9px;padding:16px 6px 12px;border:0;border-radius:14px;background:none}
-#tiles button:hover{background:var(--card)}
-#tiles b{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
-#tiles span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(660px,100%);margin-top:auto;padding-top:40px}
-.facts div{padding:12px 14px;border-radius:12px;background:#16181d;border:1px solid var(--line)}
-.facts b{display:block;font-size:15px}.facts small{color:var(--dim);font-size:13px}
-#prevn{width:min(660px,100%);margin:0 0 18px;padding:10px 14px;border-radius:10px;background:rgba(255,107,87,.1);border:1px solid rgba(255,107,87,.35);color:#ffc2b8;font-size:13px}
-#prevn[hidden]{display:none}
-#pv h2{font-size:28px;letter-spacing:-.02em;margin:40px 0 8px;text-align:center}#pv p{color:var(--dim);max-width:520px;text-align:center}
-#pv a{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:21px;background:var(--acc);color:#230d08;font-weight:700;text-decoration:none}
-@media(max-width:600px){#tiles{grid-template-columns:repeat(4,minmax(0,1fr))}#tiles b{width:46px;height:46px}.facts{grid-template-columns:minmax(0,1fr)}.sq small{display:none}}
+.sq button{height:40px;padding:0 18px;border-radius:20px;border:0;background:var(--acc);color:#2a0d08;font-weight:700}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 8px;width:min(760px,100%);margin-top:40px}
+.app{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 2px;border:0;background:none;border-radius:18px}
+.app:active .ico{transform:scale(.93)}
+.ico{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:30px;font-weight:700;color:#fff;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .12s}
+.ico::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 48%)}
+.ico svg.i{width:34px;height:34px;stroke-width:1.7}
+.app>span:last-child{font-size:13px;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tip{margin:34px 0 0;color:#cfd0e0;font-size:13px;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+#prevn{width:min(620px,100%);margin:0 0 16px;padding:9px 14px;border-radius:12px;background:rgba(255,107,87,.16);border:1px solid rgba(255,107,87,.4);color:#ffd2ca;font-size:13px;text-align:center}
+#dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:14px;padding:12px 16px;border-radius:30px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);box-shadow:0 18px 50px rgba(0,0,0,.4);z-index:2}
+#dock .ico{width:60px;height:60px;border-radius:18px;font-size:25px}
+#dock .ico svg.i{width:28px;height:28px}
+#dock button{border:0;background:none;padding:0;position:relative}
+.badge{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--acc);color:#2a0d08;font-size:13px;font-weight:700;display:grid;place-items:center;z-index:1}
+@media(max-width:600px){#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 4px}.ico{width:60px;height:60px;border-radius:18px;font-size:25px}#dock{gap:10px;padding:10px 12px}#dock .ico{width:52px;height:52px}.sq small{display:none}}
 </style>
 <main id="view">
-  <section id="start">
+  <section id="home">
     <p id="prevn" hidden>Bu bir önizleme. Siteler myoswin'in Windows ve Mac sürümünde açılır.</p>
-    <h1>İz bırakmadan gezin</h1>
-    <form class="sq" id="sf" autocomplete="off"><input id="q" placeholder="Ara veya adres yaz" aria-label="Arama" spellcheck="false"><small id="engn">DuckDuckGo</small><button>Git</button></form>
-    <div id="tiles"></div>
-    <div class="facts">
-      <div><b>Geçmiş tutulmuyor</b><small>Çerezler ve şifreler kapanınca silinir</small></div>
-      <div><b id="ftrk">0 takipçi engellendi</b><small>Reklam ve izleme kodları</small></div>
-      <div><b>Ctrl+Shift+X</b><small>Panik: her şeyi sil ve kapat</small></div>
-    </div>
+    <div class="clock"><b id="hc">--:--</b><span id="hd"></span></div>
+    <form class="sq" id="sf" autocomplete="off"><svg class="i" viewBox="0 0 24 24"><path d="M11 5a6 6 0 1 0 0 12a6 6 0 1 0 0-12z M20 20l-4.5-4.5"/></svg><input id="q" placeholder="Ara veya adres yaz" aria-label="Arama" spellcheck="false"><small id="engn">DuckDuckGo</small><button>Git</button></form>
+    <div id="grid"></div>
+    <p class="tip"><span id="ftrk">0 takipçi engellendi</span> · Geçmiş tutulmuyor · Ctrl+Shift+X ile her şeyi sil</p>
+    <nav id="dock" aria-label="Dock"></nav>
   </section>
-  <section id="pv" hidden><h2>Önizlemede siteler açılmaz</h2><p>Bu sayfa tarayıcıda çalışan bir önizleme. Siteleri myoswin'in Windows ve Mac sürümünde, iz bırakmadan açabilirsin.</p><a id="pvl" target="_blank" rel="noopener">Yeni sekmede aç</a></section>
+
+<style>
+#app{position:absolute;inset:0;display:flex;flex-direction:column;animation:fade .18s ease-out}
+#ab{display:flex;align-items:center;gap:4px;height:50px;padding:0 10px;background:rgba(18,17,34,.92);border-bottom:1px solid var(--line);flex:none}
+.ib{width:38px;height:38px;border:0;border-radius:10px;background:none;display:grid;place-items:center;flex:none;position:relative}
+.ib:hover{background:rgba(255,255,255,.1)}.ib:disabled{opacity:.3;cursor:default;background:none}
+.adw{flex:1;max-width:720px;margin:0 auto;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid transparent}
+.adw:focus-within{border-color:var(--acc);background:rgba(0,0,0,.35)}
+.adw svg{color:var(--dim)}
+#adr{flex:1;border:0;background:none;outline:none;font-size:15px;text-align:center}
+#adr:focus{text-align:left}
+#lst{color:var(--dim);font-size:13px;white-space:nowrap}
+.cnt{width:24px;height:24px;border-radius:7px;border:2px solid currentColor;display:grid;place-items:center;font-size:12px;font-weight:700}
+#stage{flex:1;position:relative;min-height:0;background:#fff}
+#stage webview{position:absolute;inset:0;width:100%;height:100%;display:flex;background:#fff}
+#stage webview.off{visibility:hidden;pointer-events:none}
+#pvx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;background:var(--card);text-align:center}
+#pvx h2{margin:0;font-size:28px;letter-spacing:-.02em}#pvx p{margin:0;color:var(--dim);max-width:480px}
+#pvx a{margin-top:8px;display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:21px;background:var(--acc);color:#2a0d08;font-weight:700;text-decoration:none}
+#hbar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:140px;height:18px;border:0;padding:0;background:none;z-index:3}
+#hbar::before{content:"";display:block;width:120px;height:5px;margin:0 auto;border-radius:3px;background:rgba(0,0,0,.45);box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+#hbar:hover::before{background:var(--acc)}
+@media(max-width:600px){#ab .nv{display:none}}
+</style>
+  <section id="app" hidden>
+    <div id="ab">
+      <button class="ib nv" id="bk" aria-label="Geri"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="ib nv" id="fw" aria-label="İleri"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="ib nv" id="rl" aria-label="Yenile"><svg class="i" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4"/></svg></button>
+      <form class="adw" id="nav" autocomplete="off"><svg class="i" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3 M5.5 11h13v9h-13z"/></svg><input id="adr" aria-label="Adres" spellcheck="false" autocapitalize="off"><span id="lst"></span></form>
+      <button class="ib" id="swb" aria-label="Açık sekmeler" title="Açık sekmeler"><span class="cnt" id="cnt">1</span></button>
+      <button class="ib" id="hm" aria-label="Ana ekran" title="Ana ekran"><svg class="i" viewBox="0 0 24 24"><path d="M5 5h5v5H5z M14 5h5v5h-5z M5 14h5v5H5z M14 14h5v5h-5z"/></svg></button>
+    </div>
+    <div id="stage"><div id="pvx" hidden><h2>Önizlemede siteler açılmaz</h2><p>Bu sayfa tarayıcıda çalışan bir önizleme. Siteleri myoswin'in Windows ve Mac sürümünde, iz bırakmadan açabilirsin.</p><a id="pvl" target="_blank" rel="noopener">Yeni sekmede aç</a></div></div>
+    <button id="hbar" aria-label="Ana ekrana dön" title="Ana ekran"></button>
+  </section>
+
+<style>
+#sw{position:absolute;inset:0;overflow:auto;padding:28px clamp(16px,4vw,48px) 40px;background:rgba(10,10,22,.55);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);animation:fade .18s ease-out}
+#sw header{display:flex;align-items:center;gap:10px;margin:0 auto 22px;max-width:1100px}
+#sw h2{margin:0;font-size:28px;letter-spacing:-.02em;flex:1}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;max-width:1100px;margin:0 auto}
+.cd{position:relative}
+.cdb{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;width:100%}
+.cdb:focus-visible .sh{outline:2px solid var(--acc);outline-offset:3px}
+.cd .sh{aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 14px 36px rgba(0,0,0,.45);display:grid;place-items:center;transition:transform .15s}
+.cd:hover .sh{transform:translateY(-3px)}
+.cd.on .sh{outline:3px solid var(--acc);outline-offset:3px}
+.cd img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cd .ph{width:100%;height:100%;display:grid;place-items:center;font-size:44px;font-weight:700;color:#fff}
+.cd .tt{display:flex;align-items:center;gap:8px;font-weight:600}
+.cd .tt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd .x{position:absolute;top:-10px;right:-10px;width:32px;height:32px;border-radius:50%;border:0;background:#3a3950;color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.cd .x:hover{background:var(--red)}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:60px 0}
+.btn{min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08)}
+.btn:hover{background:rgba(255,255,255,.14)}.btn.pri{background:var(--acc);border-color:transparent;color:#2a0d08;font-weight:700}
+</style>
+  <section id="sw" hidden aria-label="Açık sekmeler">
+    <header><h2>Açık sekmeler</h2><button class="btn" id="closeall">Tümünü kapat</button><button class="btn pri" id="swnew">Yeni</button><button class="ib" id="swx" aria-label="Kapat"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></header>
+    <div id="cards"></div>
+  </section>
 </main>
 
 <style>
-#drw{position:fixed;top:96px;right:8px;bottom:8px;width:min(400px,calc(100vw - 16px));display:flex;flex-direction:column;background:var(--bar);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:5;animation:sl .18s ease-out}
-@keyframes sl{from{opacity:0;transform:translateX(16px)}}
-#drw[hidden]{display:none}
-#drw header{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px;border-bottom:1px solid var(--line)}
-#drw h3{margin:0;font-size:16px}
-#dc{flex:1;overflow:auto;padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px}
-#dc h4{margin:10px 0 0;font-size:14px}
-#dc p{margin:0}.dim{color:var(--dim);font-size:13px}
-.btn{min-height:38px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
-.btn:hover{background:rgba(255,255,255,.1)}.btn.pri{background:var(--acc);border-color:transparent;color:#230d08;font-weight:700}
-.tx{height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:#0e1013;font-size:16px;width:100%}
+#sheet{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(5,5,15,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sc{width:min(460px,100%);max-height:min(760px,92vh);display:flex;flex-direction:column;background:#1e1d33;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.sc header{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 10px 22px}
+.sc h3{margin:0;font-size:20px;letter-spacing:-.01em}
+#dc{overflow:auto;padding:4px 22px 22px;display:flex;flex-direction:column;gap:10px}
+#dc h4{margin:10px 0 0;font-size:14px}#dc p{margin:0}.dim{color:var(--dim);font-size:13px}
+.tx{height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);font-size:16px;width:100%}
 select.tx{appearance:auto}
-.note{padding:9px 12px;border-radius:9px;font-size:13px;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.35);color:#99f6e4}
-.note.w{background:rgba(255,107,87,.1);border-color:rgba(255,107,87,.35);color:#ffc2b8}
-.vr{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0 4px}
-.pwr{width:118px;height:118px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 35%,#2b303a,#1a1d23);box-shadow:0 0 0 8px #20242b,0 10px 30px rgba(0,0,0,.45);display:grid;place-items:center;color:var(--dim);transition:box-shadow .3s}
+.note{padding:10px 12px;border-radius:12px;font-size:13px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.35);color:#a7f6e8}
+.note.w{background:rgba(255,107,87,.12);border-color:rgba(255,107,87,.38);color:#ffd2ca}
+.vr{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 2px}
+.pwr{width:116px;height:116px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 35%,#34324f,#201f36);box-shadow:0 0 0 8px rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.45);display:grid;place-items:center;color:var(--dim);transition:box-shadow .3s}
 .pwr svg{width:46px;height:46px}.pwr:disabled{opacity:.45;cursor:default}
-.vr.on .pwr{color:#5eead4;box-shadow:0 0 0 8px rgba(45,212,191,.35),0 0 50px rgba(45,212,191,.35)}
+.vr.on .pwr{color:#7af2dc;box-shadow:0 0 0 8px rgba(45,212,191,.35),0 0 50px rgba(45,212,191,.35)}
 .vr.busy .pwr{animation:pu 1s ease-in-out infinite}@keyframes pu{50%{opacity:.6}}
 .vr b{font-size:22px;letter-spacing:-.01em}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.kv div{padding:9px;border-radius:9px;background:#16181d;text-align:center}.kv small{display:block;color:var(--dim);font-size:13px}.kv b{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
+.kv div{padding:10px 6px;border-radius:12px;background:rgba(255,255,255,.05);text-align:center}.kv small{display:block;color:var(--dim);font-size:13px}.kv b{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
 .lst{display:flex;flex-direction:column;gap:4px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:9px;background:#16181d;border:1px solid transparent;text-align:left}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid transparent;text-align:left}
 .row.on{border-color:var(--vpn);background:rgba(45,212,191,.08)}
 .row small{display:block;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .x{border:0;background:none;color:var(--dim);padding:6px 8px;border-radius:6px}.row .x:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.row .x{border:0;background:none;color:var(--dim);padding:6px 8px;border-radius:8px}.row .x:hover{color:var(--ink);background:rgba(255,255,255,.08)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid2 .full{grid-column:1/-1}
-.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;background:#16181d}
-.sw input{width:20px;height:20px;accent-color:var(--acc);flex:none}
-.eng{display:flex;gap:6px;flex-wrap:wrap}.eng button{flex:1}.eng button.on{border-color:var(--acc);background:rgba(255,107,87,.12)}
-#toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:9;pointer-events:none}
-.toast{padding:10px 16px;border-radius:10px;background:#2a2e37;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45);animation:up .2s ease-out;max-width:min(440px,90vw)}
-@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.05)}
+.sw input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.eng{display:flex;gap:6px;flex-wrap:wrap}.eng button{flex:1}.eng button.on{border-color:var(--acc);background:rgba(255,107,87,.16)}
+#toasts{position:fixed;left:50%;top:44px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:12;pointer-events:none}
+.toast{padding:10px 16px;border-radius:14px;background:rgba(40,39,62,.95);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45);animation:pop .2s ease-out;max-width:min(460px,90vw);text-align:center}
 #gone{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg)}
-#gone[hidden]{display:none}#gone b{font-size:32px;letter-spacing:-.02em}
+#gone b{font-size:32px;letter-spacing:-.02em}
 </style>
-<aside id="drw" hidden role="dialog" aria-labelledby="dt"><header><h3 id="dt"></h3><button class="ib" id="dx" aria-label="Kapat"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></header><div id="dc"></div></aside>
+<div id="sheet" hidden><div class="sc" role="dialog" aria-labelledby="dt"><header><h3 id="dt"></h3><button class="ib" id="dx" aria-label="Kapat"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></header><div id="dc"></div></div></div>
 <div id="toasts" aria-live="polite"></div>
 <div id="gone" hidden><b>Oturum silindi</b><span class="dim">Bu önizlemede her şey temizlendi.</span><button class="btn pri" id="again">Yeni oturum</button></div>
 
@@ -161,69 +194,91 @@ let A={eng:'ddg',sc:DEFSC.slice(),pano:true,trk:true,px:[]};
 let usb=false,trkN=0;
 const V={on:false,busy:false,sel:0,since:0,info:null};
 const save=()=>{if(M)M.writeSettings(A).then(r=>{if(r&&r.ok===false)toast('Ayarlar USB\'ye yazılamadı')})};
+const SVG={vpn:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z M9 12l2 2 4-4"/></svg>',set:'<svg class="i" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z M12 3.5v2.5 M12 18v2.5 M3.5 12H6 M18 12h2.5 M6 6l1.8 1.8 M16.2 16.2L18 18 M6 18l1.8-1.8 M16.2 7.8L18 6"/></svg>',tabs:'<svg class="i" viewBox="0 0 24 24"><path d="M4 7h12v12H4z M8 4h12v12"/></svg>'};
 
-/* ---------- sekmeler ---------- */
-const tabs=[];let cur=null;
-const view=$('#view'),start=$('#start'),adr=$('#adr');
+/* ---------- saat ---------- */
+const clock=()=>{const d=new Date(),t=d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});$('#sbc').textContent=t;$('#hc').textContent=t;$('#hd').textContent=d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'})};
+clock();setInterval(clock,10000);
+
+/* ---------- sekmeler (uygulamalar) ---------- */
+const tabs=[];let cur=null,mode='home';
+const stage=$('#stage'),adr=$('#adr');
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
-const col=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 50% 42%)`};
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const grad=s=>{const h=hue(s);return `linear-gradient(160deg,hsl(${h} 75% 60%),hsl(${(h+25)%360} 70% 42%))`};
 const norm=s=>{s=String(s||'').trim();if(!s)return '';if(/^https?:\/\//i.test(s))return s;if(/^(localhost|[^\s/]+\.[a-z]{2,})(:\d+)?(\/\S*)?$/i.test(s))return 'https://'+s;return ENG[A.eng][1]+encodeURIComponent(s)};
 const cg=(t,m)=>{try{return !!t.wv&&t.wv[m]()}catch(e){return false}};
 const mkWV=t=>{const v=document.createElement('webview');v.className='off';v.setAttribute('partition','gizli');v.setAttribute('allowpopups','');
   v.addEventListener('did-navigate',e=>{t.url=e.url;t.err='';if(t===cur)chrome()});
   v.addEventListener('did-navigate-in-page',e=>{if(e.isMainFrame){t.url=e.url;if(t===cur)chrome()}});
-  v.addEventListener('page-title-updated',e=>{t.title=e.title;t===cur?chrome():tabsR()});
-  v.addEventListener('did-start-loading',()=>{t.load=true;t===cur?chrome():tabsR()});
-  v.addEventListener('did-stop-loading',()=>{t.load=false;t===cur?chrome():tabsR()});
+  v.addEventListener('page-title-updated',e=>{t.title=e.title;if(t===cur)chrome()});
+  v.addEventListener('did-start-loading',()=>{t.load=true;if(t===cur)chrome()});
+  v.addEventListener('did-stop-loading',()=>{t.load=false;if(t===cur)chrome()});
   v.addEventListener('did-fail-load',e=>{if(e.isMainFrame&&e.errorCode!==-3){t.err=e.errorDescription||'bağlantı hatası';if(t===cur)chrome()}});
-  view.appendChild(v);t.wv=v};
-const go=(raw,t=cur)=>{const u=norm(raw);if(!u){home();return}
-  t.start=false;t.url=u;t.title=host(u);t.err='';
-  if(M){if(!t.wv)mkWV(t);let p;try{p=t.wv.loadURL(u)}catch(e){t.wv.src=u}if(p&&p.catch)p.catch(()=>{})}
-  render()};
-const newTab=u=>{const t={wv:null,url:'',title:'Yeni sekme',load:false,start:true,err:''};tabs.push(t);cur=t;if(u)go(u,t);else{render();setTimeout(()=>$('#q').focus(),30)}};
-const closeTab=t=>{if(t.wv)t.wv.remove();const i=tabs.indexOf(t);tabs.splice(i,1);if(!tabs.length){newTab();return}if(t===cur)cur=tabs[Math.min(i,tabs.length-1)];render()};
-const home=()=>{cur.start=true;render();setTimeout(()=>$('#q').focus(),30)};
-const tabsR=()=>{$('#tabs').innerHTML=tabs.map((t,i)=>`<button class="tab${t===cur?' on':''}" data-t="${i}" role="tab" aria-selected="${t===cur}" title="${esc(t.title)}">${t.load&&!t.start?'<i class="ld"></i>':''}<span>${esc(t.start?'Yeni sekme':t.title)}</span><b data-x="${i}" aria-label="Sekmeyi kapat">✕</b></button>`).join('')};
-const render=()=>{tabs.forEach(x=>x.wv&&x.wv.classList.toggle('off',!(x===cur&&!x.start)));
-  start.hidden=!cur.start;$('#pv').hidden=!!M||cur.start;if(!M&&!cur.start)$('#pvl').href=cur.url;
-  if(cur.start){$('#q').value=''}
-  chrome()};
-const chrome=()=>{const t=cur;
-  if(document.activeElement!==adr)adr.value=t.start?'':t.url;
-  $('#lst').textContent=t.start?'':t.err?'Yüklenemedi':t.load?'Yükleniyor…':V.on?'VPN üzerinden':'';
-  $('#bk').disabled=!(t.start?!!t.wv:cg(t,'canGoBack'));
-  $('#fw').disabled=t.start||!cg(t,'canGoForward');
-  $('#rl').disabled=t.start;
-  document.title=(t.start?'Yeni sekme':t.title)+' · myoswin';tabsR()};
+  stage.appendChild(v);t.wv=v};
+const load=(t,u)=>{t.url=u;t.title=host(u);t.err='';if(!M)return;if(!t.wv)mkWV(t);let p;try{p=t.wv.loadURL(u)}catch(e){t.wv.src=u}if(p&&p.catch)p.catch(()=>{})};
+const open=(raw,fresh)=>{const u=norm(raw);if(!u)return;
+  if(!fresh){const ex=tabs.find(t=>host(t.url)===host(u));if(ex){cur=ex;show('app');return}}
+  const t={wv:null,url:'',title:'',load:false,err:'',thumb:''};tabs.push(t);cur=t;load(t,u);show('app')};
+const go=raw=>{const u=norm(raw);if(!u)return;if(!cur)return open(u,true);load(cur,u);render()};
+const cap=t=>new Promise(res=>{if(!M||!t||!t.wv)return res();let done=false;const fin=()=>{if(!done){done=true;res()}};setTimeout(fin,300);
+  try{t.wv.capturePage().then(img=>{try{const s=img.resize({width:480});t.thumb=s.toDataURL()}catch(e){}fin()}).catch(fin)}catch(e){fin()}});
+const show=async m=>{if(mode==='app'&&m!=='app')await cap(cur);mode=m;render();if(m==='home')setTimeout(()=>$('#q').focus(),40)};
+const closeTab=t=>{if(!t)return;if(t.wv)t.wv.remove();tabs.splice(tabs.indexOf(t),1);if(cur===t)cur=null;if(mode==='app'){mode='home'}render()};
+const render=()=>{
+  $('#home').hidden=mode!=='home';$('#app').hidden=mode!=='app'||!cur;$('#sw').hidden=mode!=='sw';
+  tabs.forEach(x=>x.wv&&x.wv.classList.toggle('off',!(mode==='app'&&x===cur)));
+  $('#pvx').hidden=!!M||!cur;if(!M&&cur)$('#pvl').href=cur.url;
+  $('#cnt').textContent=tabs.length;dockR();
+  if(mode==='sw')cardsR();
+  if(mode==='app'&&cur)chrome();else document.title='myoswin'};
+const chrome=()=>{const t=cur;if(!t)return;
+  if(document.activeElement!==adr)adr.value=t.url;
+  $('#lst').textContent=t.err?'Yüklenemedi':t.load?'Yükleniyor…':V.on?'VPN':'';
+  $('#bk').disabled=!cg(t,'canGoBack');$('#fw').disabled=!cg(t,'canGoForward');
+  document.title=(t.title||host(t.url))+' · myoswin'};
 
-$('#tabs').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x){e.stopPropagation();closeTab(tabs[+x.dataset.x]);return}const b=e.target.closest('[data-t]');if(b){cur=tabs[+b.dataset.t];render()}});
-$('#tabs').addEventListener('auxclick',e=>{const b=e.target.closest('[data-t]');if(b&&e.button===1)closeTab(tabs[+b.dataset.t])});
-$('#nt').addEventListener('click',()=>newTab());
+/* ---------- ana ekran ---------- */
+const appBtn=(cls,attrs,ico,label,bg)=>`<button class="${cls}" ${attrs} title="${esc(label)}"><span class="ico" style="background:${bg}">${ico}</span><span>${esc(label)}</span></button>`;
+const gridR=()=>{$('#grid').innerHTML=A.sc.map(s=>appBtn('app',`data-u="${esc(s.u)}"`,esc((s.n[0]||'?').toLocaleUpperCase('tr')),s.n,grad(s.n))).join('')
+  +appBtn('app','data-sys="vpn"',SVG.vpn,'VPN','linear-gradient(160deg,#34e3c8,#0f8f7f)')
+  +appBtn('app','data-sys="set"',SVG.set,'Ayarlar','linear-gradient(160deg,#8e90a8,#4a4c63)');
+  $('#engn').textContent=ENG[A.eng][0]};
+const dockR=()=>{$('#dock').innerHTML=A.sc.slice(0,3).map(s=>`<button data-u="${esc(s.u)}" title="${esc(s.n)}" aria-label="${esc(s.n)}"><span class="ico" style="background:${grad(s.n)}">${esc((s.n[0]||'?').toLocaleUpperCase('tr'))}</span></button>`).join('')
+  +`<button data-sys="sw" title="Açık sekmeler" aria-label="Açık sekmeler">${tabs.length?`<i class="badge">${tabs.length}</i>`:''}<span class="ico" style="background:linear-gradient(160deg,#ff8a6f,#d9453a)">${SVG.tabs}</span></button>`};
+const sys=k=>{if(k==='sw')show('sw');else openSheet(k)};
+$('#home').addEventListener('click',e=>{const b=e.target.closest('[data-u],[data-sys]');if(!b)return;if(b.dataset.sys)sys(b.dataset.sys);else open(b.dataset.u)});
+$('#sf').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value;$('#q').value='';open(v,true)});
+
+/* ---------- uygulama çubuğu ---------- */
 $('#nav').addEventListener('submit',e=>{e.preventDefault();go(adr.value);adr.blur()});
-$('#sf').addEventListener('submit',e=>{e.preventDefault();go($('#q').value)});
 adr.addEventListener('focus',()=>adr.select());
-$('#bk').addEventListener('click',()=>{if(cur.start&&cur.wv){cur.start=false;render()}else if(cg(cur,'canGoBack'))cur.wv.goBack()});
+$('#bk').addEventListener('click',()=>{if(cg(cur,'canGoBack'))cur.wv.goBack()});
 $('#fw').addEventListener('click',()=>{if(cg(cur,'canGoForward'))cur.wv.goForward()});
-$('#rl').addEventListener('click',()=>{if(cur.wv&&!cur.start)cur.wv.reload()});
-$('#hm').addEventListener('click',home);
-$('#tiles').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)go(b.dataset.u)});
+$('#rl').addEventListener('click',()=>{if(cur&&cur.wv)cur.wv.reload()});
+$('#hm').addEventListener('click',()=>show('home'));
+$('#hbar').addEventListener('click',()=>show('home'));
+$('#swb').addEventListener('click',()=>show('sw'));
 
-const tilesR=()=>{$('#tiles').innerHTML=A.sc.map(s=>`<button data-u="${esc(s.u)}" title="${esc(s.u)}"><b style="background:${col(s.n)}">${esc((s.n[0]||'?').toLocaleUpperCase('tr'))}</b><span>${esc(s.n)}</span></button>`).join('');$('#engn').textContent=ENG[A.eng][0]};
-const trkR=()=>{const t=A.trk?`${trkN} takipçi`:'Engelleyici kapalı';$('#trkn').textContent=t;$('#ftrk').textContent=A.trk?`${trkN} takipçi engellendi`:'Takipçi engelleyici kapalı'};
+/* ---------- sekme kartları ---------- */
+const cardsR=()=>{$('#cards').innerHTML=tabs.length?tabs.map((t,i)=>{const n=t.title||host(t.url);return `<div class="cd${t===cur?' on':''}"><button class="cdb" data-c="${i}"><span class="sh">${t.thumb?`<img alt="" src="${esc(t.thumb)}">`:`<span class="ph" style="background:${grad(host(t.url))}">${esc((host(t.url)[0]||'?').toUpperCase())}</span>`}</span><span class="tt"><span>${esc(n)}</span></span></button><button class="x" data-cx="${i}" aria-label="Sekmeyi kapat"><svg class="i" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>`}).join(''):'<p class="empty">Açık sekme yok. Ana ekrandan bir site aç.</p>'};
+$('#cards').addEventListener('click',e=>{const x=e.target.closest('[data-cx]');if(x){closeTab(tabs[+x.dataset.cx]);cardsR();return}const c=e.target.closest('[data-c]');if(c){cur=tabs[+c.dataset.c];show('app')}});
+$('#closeall').addEventListener('click',()=>{tabs.slice().forEach(t=>t.wv&&t.wv.remove());tabs.length=0;cur=null;render()});
+$('#swnew').addEventListener('click',()=>show('home'));
+$('#swx').addEventListener('click',()=>show(cur?'app':'home'));
 
-/* ---------- çekmece: VPN ve Ayarlar ---------- */
-let drw=null,iv=null;
-const openDrw=k=>{drw=k;$('#drw').hidden=false;$('#dt').textContent=k==='vpn'?'VPN':'Ayarlar';draw();clearInterval(iv);if(k==='vpn')iv=setInterval(()=>{const t=$('#vt');if(V.on&&t)t.textContent=dur()},1000)};
-const closeDrw=()=>{drw=null;$('#drw').hidden=true;clearInterval(iv)};
-$('#dx').addEventListener('click',closeDrw);
-$('#vpnb').addEventListener('click',()=>drw==='vpn'?closeDrw():openDrw('vpn'));
-$('#setb').addEventListener('click',()=>drw==='set'?closeDrw():openDrw('set'));
-$('#trk').addEventListener('click',()=>openDrw('set'));
+/* ---------- VPN ve Ayarlar sayfaları ---------- */
+let sheet=null,iv=null;
+const openSheet=k=>{sheet=k;$('#sheet').hidden=false;$('#dt').textContent=k==='vpn'?'VPN':'Ayarlar';draw();clearInterval(iv);if(k==='vpn')iv=setInterval(()=>{const t=$('#vt');if(V.on&&t)t.textContent=dur()},1000)};
+const closeSheet=()=>{sheet=null;$('#sheet').hidden=true;clearInterval(iv)};
+$('#dx').addEventListener('click',closeSheet);
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+$('#vpnb').addEventListener('click',()=>openSheet('vpn'));
+$('#trk').addEventListener('click',()=>openSheet('set'));
 const dur=()=>{const s=Math.floor((Date.now()-V.since)/1000);return [s/3600|0,(s/60|0)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')};
 const saveNote=()=>M?(usb?`Ayarlar USB'deki myoswin-ayarlar.json dosyasına kaydedilir.`:`Bu bilgisayara hiçbir şey kaydedilmez. Ayarlar kapanınca sıfırlanır; kalıcı olsun istersen myoswin'i USB'den çalıştır.`):'Önizlemede ayarlar kaydedilmez.';
 const draw=()=>{const c=$('#dc');
-  if(drw==='vpn'){
+  if(sheet==='vpn'){
     if(!M){c.innerHTML=`<p class="note w">VPN, myoswin'in Windows ve Mac sürümünde çalışır. Bu önizlemede bağlantı kurulamaz.</p>`;return}
     const s=A.px[V.sel],loc=V.info&&V.info.ok?[V.info.city,V.info.country].filter(Boolean).join(', '):'—';
     c.innerHTML=`<p class="note">Sitelere giden trafiği seçtiğin sunucudan geçirir. Bilgisayardaki diğer programlar etkilenmez.</p>
@@ -240,51 +295,52 @@ const draw=()=>{const c=$('#dc');
     <h4>Gizlilik</h4>
     <label class="sw"><span>Takipçi engelleyici<small class="dim" style="display:block">Reklam ve izleme kodlarını durdurur</small></span><input type="checkbox" id="o-trk"${A.trk?' checked':''}></label>
     <label class="sw"><span>Kapanınca panoyu temizle<small class="dim" style="display:block">Kopyaladığın metin bilgisayarda kalmaz</small></span><input type="checkbox" id="o-pano"${A.pano?' checked':''}></label>
-    <h4>Başlangıç kısayolları</h4><div class="lst">${A.sc.map((s,i)=>`<div class="row"><span>${esc(s.n)}<small>${esc(s.u)}</small></span><button class="x" data-rs="${i}" aria-label="Kaldır">Kaldır</button></div>`).join('')}</div>
-    <form class="grid2" id="scf"><input class="tx" name="n" placeholder="Ad" aria-label="Kısayol adı"><input class="tx" name="u" placeholder="Adres" aria-label="Kısayol adresi"><button class="btn full">Kısayol ekle</button></form>
-    <h4>Kısayol tuşları</h4><p class="dim">Ctrl+Shift+X: her şeyi sil ve kapat · Ctrl+T: yeni sekme · Ctrl+W: sekmeyi kapat · Ctrl+L: adres çubuğu · F11: tam ekran${M&&M.platform==='darwin'?' (Mac\'te Ctrl yerine Cmd)':''}</p>
+    <h4>Ana ekran uygulamaları</h4><div class="lst">${A.sc.map((s,i)=>`<div class="row"><span>${esc(s.n)}<small>${esc(s.u)}</small></span><button class="x" data-rs="${i}" aria-label="Kaldır">Kaldır</button></div>`).join('')}</div>
+    <form class="grid2" id="scf"><input class="tx" name="n" placeholder="Ad" aria-label="Uygulama adı"><input class="tx" name="u" placeholder="Adres" aria-label="Uygulama adresi"><button class="btn full">Ana ekrana ekle</button></form>
+    <h4>Kısayol tuşları</h4><p class="dim">Ctrl+Shift+X: her şeyi sil ve kapat · Ctrl+T: ana ekran · Ctrl+W: sekmeyi kapat · Ctrl+L: adres · F11: tam ekran${M&&M.platform==='darwin'?' (Mac\'te Ctrl yerine Cmd)':''}</p>
     <h4>Neler silinir</h4><p class="dim">Kapanınca geçmiş, çerezler, oturumlar, şifreler, önbellek ve geçici dosyalar silinir. İndirmeler yalnızca USB'deki "İndirilenler" klasörüne kaydedilir; USB yoksa indirme kapalıdır. myoswin'in çalıştırıldığı bilgisi işletim sisteminin kendi kayıtlarında kalabilir. Bilgisayarda ekranı kaydeden bir izleme programı varsa hiçbir uygulama onu engelleyemez.</p>`};
 $('#dc').addEventListener('click',e=>{
   const d=e.target.closest('[data-del]');if(d){e.stopPropagation();if(V.busy)return;const i=+d.dataset.del;if(V.on&&i===V.sel){toast('Önce bağlantıyı kes');return}A.px.splice(i,1);if(V.sel>=A.px.length)V.sel=0;save();draw();return}
-  const rs=e.target.closest('[data-rs]');if(rs){A.sc.splice(+rs.dataset.rs,1);save();tilesR();draw();return}
-  const en=e.target.closest('[data-eng]');if(en){A.eng=en.dataset.eng;save();tilesR();draw();return}
+  const rs=e.target.closest('[data-rs]');if(rs){A.sc.splice(+rs.dataset.rs,1);save();gridR();dockR();draw();return}
+  const en=e.target.closest('[data-eng]');if(en){A.eng=en.dataset.eng;save();gridR();draw();return}
   const r=e.target.closest('[data-s]');if(r&&!V.busy){const i=+r.dataset.s;if(i!==V.sel){V.sel=i;V.on?connect():draw()}return}
   const a=e.target.closest('[data-a]');if(!a||V.busy)return;
   if(a.dataset.a==='tg')V.on?disconnect():connect();
   if(a.dataset.a==='ip')check()});
 $('#dc').addEventListener('change',e=>{if(e.target.id==='o-trk'){A.trk=e.target.checked;save();trkR()}if(e.target.id==='o-pano'){A.pano=e.target.checked;save()}});
 $('#dc').addEventListener('submit',e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));
-  if(e.target.id==='scf'){const n=(o.n||'').trim(),u=norm(o.u);if(!n||!/^https?:/.test(u)||u.startsWith(ENG[A.eng][1])){toast('Ad ve geçerli bir adres gir');return}A.sc.push({n,u});save();tilesR();draw();return}
+  if(e.target.id==='scf'){const n=(o.n||'').trim(),u=norm(o.u);if(!n||!/^https?:/.test(u)||u.startsWith(ENG[A.eng][1])){toast('Ad ve geçerli bir adres gir');return}A.sc.push({n,u});save();gridR();dockR();draw();return}
   o.n=(o.n||'').trim();o.host=(o.host||'').trim().replace(/^\w+:\/\//,'').replace(/[\/:].*$/,'');o.port=+o.port;
   if(!o.n||!o.host||!(o.port>0&&o.port<65536)){toast('Ad, adres ve port gerekli');return}
   A.px.push(o);V.sel=A.px.length-1;save();draw();toast('Sunucu eklendi')});
-const vpnR=()=>{$('#vpnb').classList.toggle('on',V.on);$('#vpns').textContent=V.on?'VPN açık':'VPN kapalı';chrome()};
+const trkR=()=>{$('#trkn').textContent=A.trk?String(trkN):'Kapalı';$('#ftrk').textContent=A.trk?`${trkN} takipçi engellendi`:'Takipçi engelleyici kapalı'};
+const vpnR=()=>{$('#vpnb').classList.toggle('on',V.on);$('#vpns').textContent=V.on?'VPN açık':'VPN kapalı';if(cur)chrome()};
 const check=async()=>{V.busy=true;draw();V.info=await M.checkIp();V.busy=false;if(!V.info.ok)toast('IP bilgisi alınamadı');draw()};
 const connect=async()=>{const s=A.px[V.sel];if(!s)return;V.busy=true;draw();
   await M.setProxy({rule:`${s.type}://${s.host}:${s.port}`,user:s.user||'',pass:s.pass||''});
   const r=await M.checkIp();V.busy=false;
   if(r.ok){V.on=true;V.since=Date.now();V.info=r;toast('VPN bağlandı: '+s.n)}else{await M.clearProxy();V.on=false;toast('Sunucuya bağlanılamadı. Adres, port ve türü kontrol et.')}
-  vpnR();if(drw)draw()};
-const disconnect=async()=>{V.busy=true;draw();await M.clearProxy();V.on=false;vpnR();V.info=await M.checkIp();V.busy=false;if(drw)draw()};
+  vpnR();if(sheet)draw()};
+const disconnect=async()=>{V.busy=true;draw();await M.clearProxy();V.on=false;vpnR();V.info=await M.checkIp();V.busy=false;if(sheet)draw()};
 
-/* ---------- panik ---------- */
+/* ---------- panik ve kısayollar ---------- */
 const panic=()=>{if(M){M.panic();return}
-  tabs.slice().forEach(t=>t.wv&&t.wv.remove());tabs.length=0;closeDrw();trkN=0;A={eng:'ddg',sc:DEFSC.slice(),pano:true,trk:true,px:[]};$('#gone').hidden=false};
+  tabs.slice().forEach(t=>t.wv&&t.wv.remove());tabs.length=0;cur=null;closeSheet();trkN=0;A={eng:'ddg',sc:DEFSC.slice(),pano:true,trk:true,px:[]};mode='home';$('#gone').hidden=false};
 $('#pan').addEventListener('click',panic);
-$('#again').addEventListener('click',()=>{$('#gone').hidden=true;tilesR();trkR();newTab()});
+$('#again').addEventListener('click',()=>{$('#gone').hidden=true;gridR();trkR();render()});
+const shortcut=k=>{if(k==='t')show('home');if(k==='w'&&mode==='app')closeTab(cur);if(k==='l'){if(mode==='app'){adr.focus();adr.select()}else show('home')}};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase(),m=e.ctrlKey||e.metaKey;
   if(m&&e.shiftKey&&k==='x'){e.preventDefault();panic();return}
-  if(e.key==='Escape'&&drw){closeDrw();return}
+  if(e.key==='Escape'){if(sheet)closeSheet();else if(mode==='sw')show(cur?'app':'home');return}
   if(!M&&m&&!e.shiftKey&&(k==='t'||k==='l')){e.preventDefault();shortcut(k)}});
-const shortcut=k=>{if(k==='t')newTab();if(k==='w')closeTab(cur);if(k==='l'){adr.focus();adr.select()}};
 
 /* ---------- başlat ---------- */
-const boot=()=>{tilesR();trkR();newTab()};
+const boot=()=>{gridR();trkR();render();setTimeout(()=>$('#q').focus(),60)};
 if(M){
   M.onTrackers(n=>{trkN=n;trkR()});
   M.onShortcut(shortcut);
-  M.onOpenTab(u=>newTab(u));
-  M.onDownload(d=>toast(d.state==='engel'?`İndirme engellendi: ${d.name}. İz bırakmamak için indirmeler yalnızca USB'den çalışırken açıktır.`:d.state==='completed'?`İndirildi: ${d.name} (USB › İndirilenler)`:`İndirme tamamlanamadı: ${d.name}`));
+  M.onOpenTab(u=>open(u,true));
+  M.onDownload(d=>toast(d.state==='engel'?`İndirme engellendi: ${d.name}. İndirmeler yalnızca USB'den çalışırken açıktır.`:d.state==='completed'?`İndirildi: ${d.name} (USB › İndirilenler)`:`İndirme tamamlanamadı: ${d.name}`));
   M.readSettings().then(r=>{usb=!!r.usb;if(r.settings&&typeof r.settings==='object')A=Object.assign(A,r.settings);if(!Array.isArray(A.sc))A.sc=DEFSC.slice();if(!Array.isArray(A.px))A.px=[];if(!ENG[A.eng])A.eng='ddg';M.writeSettings(A);boot()}).catch(boot);
 }else{$('#prevn').hidden=false;boot()}
 }
