@@ -1,6 +1,6 @@
-# myoswin — Windows sürümü
+# myoswin
 
-Tarayıcıda çalışan myoswin masaüstünün Windows programı. İçindeki tarayıcı gerçek bir Chromium motoruyla çalışır: YouTube, Milliyet ve diğer siteler pencerede tam olarak açılır. VPN uygulaması, myoswin tarayıcısının trafiğini senin girdiğin SOCKS5/HTTP sunucusundan geçirir.
+Tarayıcıda çalışan myoswin masaüstünün Windows ve Mac programı. İçindeki tarayıcı gerçek bir Chromium motoruyla çalışır: YouTube, Milliyet ve diğer siteler pencerede tam olarak açılır. VPN uygulaması, myoswin tarayıcısının trafiğini senin girdiğin SOCKS5/HTTP sunucusundan geçirir.
 
 ## Çalıştırmak (geliştirme)
 
